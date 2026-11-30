@@ -473,8 +473,7 @@ export default function PublicHome({ settings, posts, works }: Props) {
                 </div>
               )}
               <div className="text-base leading-[2] space-y-4">
-                {activePost.content.split(/
-+/).filter(Boolean).map((p, idx) => (
+                {activePost.content.split(/\n+/).filter(Boolean).map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
               </div>
@@ -527,8 +526,7 @@ export default function PublicHome({ settings, posts, works }: Props) {
                 </div>
               )}
               <div className="text-base leading-[1.95] space-y-4">
-                {activeWork.details.split(/
-+/).filter(Boolean).map((p, idx) => (
+                {activeWork.details.split(/\n+/).filter(Boolean).map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
               </div>
