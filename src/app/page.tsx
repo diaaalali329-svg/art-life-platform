@@ -9,6 +9,7 @@ import {
 import type { PostItem, SiteSettings, WorkItem } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 async function loadPublicData(): Promise<{
   settings: SiteSettings;

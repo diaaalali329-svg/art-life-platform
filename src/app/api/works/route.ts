@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { isAdminAuthenticated, sanitizeExternalUrl, sanitizeImageUrl } from "@/lib/auth";
 import { FALLBACK_WORKS, getSupabaseServer, isSupabaseConfigured } from "@/lib/supabase";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ works: FALLBACK_WORKS, fallback: true });

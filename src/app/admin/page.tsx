@@ -48,9 +48,9 @@ export default function AdminPage() {
 
   const fetchAll = useCallback(async () => {
     const [pRes, wRes, sRes] = await Promise.all([
-      fetch("/api/posts?all=1"),
-      fetch("/api/works"),
-      fetch("/api/settings"),
+      fetch("/api/posts?all=1", { cache: "no-store" }),
+      fetch("/api/works", { cache: "no-store" }),
+      fetch("/api/settings", { cache: "no-store" }),
     ]);
     if (pRes.ok) {
       const d = await pRes.json();
@@ -67,7 +67,7 @@ export default function AdminPage() {
   }, []);
 
   useEffect(() => {
-    fetch("/api/admin/session")
+    fetch("/api/admin/session", { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => {
         setAuthenticated(Boolean(d.authenticated));
@@ -296,13 +296,13 @@ export default function AdminPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Link
+            <a
               href="/"
               className="px-3.5 py-2 text-xs border border-studioline hover:border-alabaster/50 inline-flex items-center gap-1.5"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>الموقع العام</span>
-            </Link>
+            </a>
             <button
               type="button"
               onClick={handleLogout}
