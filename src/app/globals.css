@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F5F2EB;
+  color: #151412;
+  overflow-x: hidden;
+}
+
+.editorial-grid-bg {
+  background-image: linear-gradient(to left, rgba(21, 20, 18, 0.04) 1px, transparent 1px);
+  background-size: 25% 100%;
+}
