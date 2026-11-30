@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/auth";
+import { isAdminAuthenticated, sanitizeExternalUrl, sanitizeImageUrl } from "@/lib/auth";
 import { getSupabaseServer } from "@/lib/supabase";
 
 export async function PATCH(request: Request, { params }: { params: { id: string } }) {
@@ -9,6 +9,21 @@ export async function PATCH(request: Request, { params }: { params: { id: string
 
   try {
     const body = await request.json();
+    if ("live_url" in body) {
+      const rawLink = String(body.live_url || "").trim();
+      const safeLink = sanitizeExternalUrl(rawLink);
+      if (rawLink && !safeLink) {
+        return NextResponse.json(
+          { error: "رابط المشروع غير صالح؛ يجب أن يبدأ بـ https:// أو http://" },
+          { status: 400 }
+        );
+      }
+      body.live_url = safeLink;
+    }
+    if ("image_url" in body) {
+      body.image_url = sanitizeImageUrl(body.image_url);
+    }
+
     const sb = getSupabaseServer();
     const patch: Record<string, unknown> = { updated_at: new Date().toISOString() };
     const allowed = ["title", "category", "year", "client", "summary", "details", "stack", "image_url", "live_url", "sort_order"];

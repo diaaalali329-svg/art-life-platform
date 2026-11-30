@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/auth";
+import { isAdminAuthenticated, sanitizeExternalUrl, sanitizeImageUrl } from "@/lib/auth";
 import { FALLBACK_WORKS, getSupabaseServer, isSupabaseConfigured } from "@/lib/supabase";
 
 export async function GET() {
@@ -29,8 +29,16 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
-    const sb = getSupabaseServer();
+    const rawLink = String(body.live_url || "").trim();
+    const safeLink = sanitizeExternalUrl(rawLink);
+    if (rawLink && !safeLink) {
+      return NextResponse.json(
+        { error: "رابط المشروع غير صالح؛ يجب أن يبدأ بـ https:// أو http://" },
+        { status: 400 }
+      );
+    }
 
+    const sb = getSupabaseServer();
     const { data, error } = await sb
       .from("works")
       .insert({
@@ -41,8 +49,8 @@ export async function POST(request: Request) {
         summary: String(body.summary || "").trim(),
         details: String(body.details || "").trim(),
         stack: Array.isArray(body.stack) ? body.stack : [],
-        image_url: String(body.image_url || "").trim(),
-        live_url: String(body.live_url || "").trim(),
+        image_url: sanitizeImageUrl(body.image_url),
+        live_url: safeLink,
         sort_order: Number(body.sort_order || 0),
       })
       .select()
